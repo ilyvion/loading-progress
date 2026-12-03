@@ -102,7 +102,7 @@ internal static class InGameDeferredActionReplacement
                 );
                 try
                 {
-                    action();
+                    CallingAssembly.Run(action);
                 }
                 catch (Exception ex)
                 {
@@ -122,7 +122,10 @@ internal static class InGameDeferredActionReplacement
         LongEventHandler.toExecuteWhenFinished.Clear();
         LongEventHandler.executingToExecuteWhenFinished = false;
 
-        callback?.Invoke();
+        if (callback != null)
+        {
+            CallingAssembly.Run(callback);
+        }
     }
 
     // Mirrors MapDrawer.RegenerateEverythingNow()'s own body: EnsureGlobalLayersInitialized,

@@ -487,7 +487,7 @@ internal static partial class LongEventHandler_ExecuteToExecuteWhenFinished_Patc
 
         try
         {
-            action();
+            CallingAssembly.Run(action);
         }
         catch (Exception ex)
         {

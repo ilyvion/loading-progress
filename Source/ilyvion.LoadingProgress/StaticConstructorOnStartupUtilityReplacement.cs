@@ -51,7 +51,7 @@ internal sealed class StaticConstructorOnStartupUtilityReplacement
             {
                 var now = DateTime.Now;
                 //LoadingProgressMod.Debug($"About to run static constructor for {item} @ {now:HH:mm:ss.fff}");
-                RuntimeHelpers.RunClassConstructor(item.TypeHandle);
+                CallingAssembly.RunStaticConstructor(item);
                 //LoadingProgressMod.Debug($"Finished running static constructor for {item} @ {DateTime.Now:HH:mm:ss.fff}; took {DateTime.Now - now:mm\\:ss\\.fff}");
             }
             catch (Exception ex)

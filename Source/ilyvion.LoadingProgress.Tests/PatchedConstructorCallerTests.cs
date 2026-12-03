@@ -92,8 +92,10 @@ internal sealed class PatchedConstructorCallerTests
     public static void AnUnpatchedConstructorSeesItsOwnAssembly() =>
         Expect.AreEqual(typeof(Constructed).Assembly, AssemblyOf(new Constructed().Caller));
 
-    // On 1.6 the frame gives Harmony's assembly, which registers nothing without an error. On 1.7
-    // it gives no assembly, which throws.
+#if !v1_7
+    // The frame gives Harmony's assembly, which registers nothing without an error. On 1.7 this
+    // depends on how Harmony applies patches: a method body replaced in place keeps its own frame,
+    // while a detour (-harmony-detours) gives no assembly, which throws.
     [Test]
     public static void APatchedConstructorDoesNotSeeItsOwnAssembly()
     {
@@ -104,6 +106,7 @@ internal sealed class PatchedConstructorCallerTests
 
         Expect.AreNotEqual(typeof(Constructed).Assembly, AssemblyOf(new Constructed().Caller));
     }
+#endif
 
     [Test]
     public static void APatchedConstructorGetsItsOwnExecutingAssembly()

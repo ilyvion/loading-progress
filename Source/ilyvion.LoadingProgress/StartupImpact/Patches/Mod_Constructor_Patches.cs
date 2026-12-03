@@ -47,7 +47,7 @@ internal static class Mod_Constructor_Patches
     /// </summary>
     /// <remarks>
     /// That method registers the assembly of the method calling it, found by walking the stack,
-    /// and in a patched constructor that's Harmony's replacement, not the mod. The call site is
+    /// and in a patched constructor that can be Harmony's replacement, not the mod. The call site is
     /// rewritten because patching the API method would run its class's static constructor, which
     /// decides <c>MP.enabled</c> for good, before Multiplayer's assembly has loaded.
     /// </remarks>
@@ -128,9 +128,8 @@ internal static class Mod_Constructor_Patches
 }
 
 // This is frankly madness, but because we've patched all the mod constructors, we need to change
-// what calling something like Harmony.PatchAll sees as the "parent" assembly, because once a
-// method is patched, that suddenly lives in the patched assembly instead of the original. So
-// we store the active constructor assembly in Mod_Constructor_Patches._currentModAssembly and
+// what calling something like Harmony.PatchAll sees as the "parent" assembly, because when Harmony
+// detours a patched method, it lives in the patched assembly instead of the original. So we store the active constructor assembly in Mod_Constructor_Patches._currentModAssembly and
 // then we adjust calls to the non-assembly specific Harmony methods to use the current mod assembly.
 
 // We only do this during the LoadingModClasses stage though, to avoid messing with Harmony elsewhere.
