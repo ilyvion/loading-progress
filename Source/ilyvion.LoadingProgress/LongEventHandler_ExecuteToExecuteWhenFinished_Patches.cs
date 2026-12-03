@@ -493,7 +493,7 @@ internal static partial class LongEventHandler_ExecuteToExecuteWhenFinished_Patc
         }
         catch (Exception ex)
         {
-            LoadingProgressMod.Exception("Could not execute post-long-event action.", ex);
+            DeferredActionFailure.Report(action, ex);
         }
         finally
         {

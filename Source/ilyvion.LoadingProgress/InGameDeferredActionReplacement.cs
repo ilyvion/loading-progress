@@ -106,7 +106,7 @@ internal static class InGameDeferredActionReplacement
                 }
                 catch (Exception ex)
                 {
-                    LoadingProgressMod.Exception("Could not execute post-long-event action.", ex);
+                    DeferredActionFailure.Report(action, ex);
                 }
                 finally
                 {
