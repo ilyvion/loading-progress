@@ -162,7 +162,7 @@ internal sealed class PostLoadTrackerTests
     public static void WatchingFocusThatFailsIsLoggedAndGoesOn() =>
         Expect.IsFalse(
             PostLoadTracker.TryWatchFocus(() =>
-                throw new MissingMethodException("UnityEngine.Application", "add_focusChanged")
+                throw new MissingMethodException("simulated by a test")
             )
         );
 
