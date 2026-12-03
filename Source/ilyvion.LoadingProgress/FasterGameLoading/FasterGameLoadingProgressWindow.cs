@@ -41,7 +41,7 @@ internal static class FasterGameLoadingProgressWindow
 
         Widgets.Label(
             loadingProgressRect,
-            Translations.GetTranslation($"LoadingProgress.FasterGameLoadingEarlyModContentLoading")
+            Translations.GetTranslation("LoadingProgress.FasterGameLoadingEarlyModContentLoading")
         );
 
         var loadingActivityRect = loadingProgressRect;
@@ -53,7 +53,7 @@ internal static class FasterGameLoadingProgressWindow
         if (LoadingMod != null)
         {
             label = Translations.GetTranslation(
-                $"LoadingProgress.FasterGameLoadingEarlyModContentLoading.ForMod",
+                "LoadingProgress.FasterGameLoadingEarlyModContentLoading.ForMod",
                 LoadingMod.Name
             );
         }

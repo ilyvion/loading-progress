@@ -173,7 +173,7 @@ internal sealed partial class LoadingProgressWindow
             activity =>
                 GetStageTranslationWithSecondary(
                     LoadingStage.ErrorCheckPatches,
-                    $"ForMod",
+                    "ForMod",
                     LoadingDataTracker.Current ?? ""
                 )
         ),
@@ -243,7 +243,7 @@ internal sealed partial class LoadingProgressWindow
             activity =>
                 GetStageTranslationWithSecondary(
                     LoadingStage.ParseAndProcessXml,
-                    $"ForMod",
+                    "ForMod",
                     LoadingDataTracker.Current ?? ""
                 )
         ),
@@ -292,7 +292,7 @@ internal sealed partial class LoadingProgressWindow
                 LoadingDataTracker.LastDef is Def def
                     ? GetStageTranslationWithSecondary(
                         LoadingStage.LoadingDefs,
-                        $"WithDef",
+                        "WithDef",
                         def.modContentPack?.Name ?? "[unknown mod]",
                         def.GetType().FullName ?? def.GetType().Name,
                         def.defName

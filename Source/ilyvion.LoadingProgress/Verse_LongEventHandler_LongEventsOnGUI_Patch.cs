@@ -701,7 +701,7 @@ internal sealed class Verse_LongEventHandler_LongEventsOnGUI_Patch
         if (!codeMatcher.IsValid)
         {
             LoadingProgressMod.Error(
-                $"Could not patch LongEventHandler.LongEventsOnGUI, IL does not match expectations ([ldsfld UI.screenHeight])"
+                "Could not patch LongEventHandler.LongEventsOnGUI, IL does not match expectations ([ldsfld UI.screenHeight])"
             );
             return originalInstructionList;
         }
@@ -714,7 +714,7 @@ internal sealed class Verse_LongEventHandler_LongEventsOnGUI_Patch
         if (!codeMatcher.IsValid)
         {
             LoadingProgressMod.Error(
-                $"Could not patch LongEventHandler.LongEventsOnGUI, IL does not match expectations ([call GenUI.Rounded])"
+                "Could not patch LongEventHandler.LongEventsOnGUI, IL does not match expectations ([call GenUI.Rounded])"
             );
             return originalInstructionList;
         }
@@ -736,7 +736,7 @@ internal sealed class Verse_LongEventHandler_LongEventsOnGUI_Patch
         if (!codeMatcher.IsValid)
         {
             LoadingProgressMod.Error(
-                $"Could not patch LongEventHandler.LongEventsOnGUI, IL does not match expectations ([call DrawLongEventWindowContents])"
+                "Could not patch LongEventHandler.LongEventsOnGUI, IL does not match expectations ([call DrawLongEventWindowContents])"
             );
             return originalInstructionList;
         }

@@ -51,7 +51,7 @@ internal static class RimThemes_DoMainMenuControls_Patch_Postfix_Patches
         if (!codeMatcher.IsValid)
         {
             LoadingProgressMod.Error(
-                $"Could not patch RimThemes' DoMainMenuControls_Patch.Postfix, IL does not match expectations ([call Rect.get_height, ldc.r4 96, sub])"
+                "Could not patch RimThemes' DoMainMenuControls_Patch.Postfix, IL does not match expectations ([call Rect.get_height, ldc.r4 96, sub])"
             );
             return originalInstructionList;
         }

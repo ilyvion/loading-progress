@@ -63,7 +63,7 @@ internal sealed class LoadingProgressMod : Mod
     {
         if (Prefs.DevMode)
         {
-            Log.Message($"[Loading Progress][DEV] " + msg);
+            Log.Message($"[Loading Progress][DEV] {msg}");
         }
     }
 
