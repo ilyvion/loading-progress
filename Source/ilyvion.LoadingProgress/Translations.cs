@@ -71,7 +71,7 @@ internal static class Translations
                         LoadLanguage(ref ActiveLanguageTranslationValues, languageDirectory);
                         if (ActiveLanguageTranslationValues is not null)
                         {
-                            LoadingProgressMod.Message(
+                            LoadingProgressMod.VerboseMessage(() =>
                                 $"Loaded translations for {languageFolderName} from {mod.Name} from {languageDirectory.FullPath}."
                             );
                             break;

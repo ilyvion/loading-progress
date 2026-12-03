@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- When playing in a language other than English, the log message saying where Loading Progress's translation was loaded from is now only written when RimWorld's 'Verbose logging' option is on.
+
 ### Fixed
 
 - On RimWorld 1.7 with Harmony 3, some other mods could end up applying Loading Progress's patches a second time instead of their own. This slowed startup down, filled the log with 'Could not find a call to ...' warnings and 'An item with the same key has already been added' errors, turned on startup impact tracking's patches even with tracking off, and left those mods without their own patches.
