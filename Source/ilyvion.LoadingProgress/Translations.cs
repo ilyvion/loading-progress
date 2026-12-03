@@ -9,6 +9,9 @@ internal static class Translations
     private static Dictionary<string, string>? ActiveLanguageTranslationValues;
     private static bool _activeLanguageTranslationsLoaded;
 
+    // Draw code looks translations up on every GUI event, so each missing key is logged once.
+    private static readonly HashSet<string> _missingKeysWarnedAbout = [];
+
     // A lookup after this reads the translations again.
     public static void Clear()
     {
@@ -16,6 +19,7 @@ internal static class Translations
         _englishTranslationsLoaded = false;
         ActiveLanguageTranslationValues = null;
         _activeLanguageTranslationsLoaded = false;
+        _missingKeysWarnedAbout.Clear();
     }
 
     public static string GetTranslation(string translationKey, params object[] args)
@@ -109,7 +113,10 @@ internal static class Translations
         }
         else
         {
-            LoadingProgressMod.Warning($"No translation found for {translationKey}");
+            if (_missingKeysWarnedAbout.Add(translationKey))
+            {
+                LoadingProgressMod.Warning($"No translation found for {translationKey}");
+            }
             return Translator.PseudoTranslated(translationKey);
         }
     }

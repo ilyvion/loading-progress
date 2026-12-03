@@ -7,6 +7,7 @@ internal sealed class TranslationsTests
 {
     private const string Key = "LoadingProgress.FinishingUp";
     private const string TranslatedText = "Translated by the test";
+    private const string MissingKeyWarning = "No translation found for";
 
     private bool _logVerbose;
     private string _langFolderName = "";
@@ -74,6 +75,63 @@ internal sealed class TranslationsTests
                 )
         );
     }
+
+    // The loading screen looks its texts up on every GUI event, so a warning for each lookup
+    // floods the log.
+    [Test]
+    [WarningsAllowed(MissingKeyWarning)]
+    public static void AMissingKeyIsWarnedAboutOnlyOnce()
+    {
+        var key = UniqueMissingKey();
+
+        for (var i = 0; i < 3; i++)
+        {
+            Expect.AreEqual(Translator.PseudoTranslated(key), Translations.GetTranslation(key));
+        }
+
+        Expect.AreEqual(1, TimesWarnedAbout(key));
+    }
+
+    [Test]
+    [WarningsAllowed(MissingKeyWarning)]
+    public static void EachMissingKeyIsWarnedAbout()
+    {
+        var firstKey = UniqueMissingKey();
+        var secondKey = UniqueMissingKey();
+
+        for (var i = 0; i < 2; i++)
+        {
+            _ = Translations.GetTranslation(firstKey);
+            _ = Translations.GetTranslation(secondKey);
+        }
+
+        Expect.AreEqual(1, TimesWarnedAbout(firstKey));
+        Expect.AreEqual(1, TimesWarnedAbout(secondKey));
+    }
+
+    [Test]
+    [WarningsAllowed(MissingKeyWarning)]
+    public static void AMissingKeyIsWarnedAboutAgainAfterTheTranslationsAreCleared()
+    {
+        var key = UniqueMissingKey();
+
+        _ = Translations.GetTranslation(key);
+        Translations.Clear();
+        _ = Translations.GetTranslation(key);
+
+        Expect.AreEqual(2, TimesWarnedAbout(key));
+    }
+
+    private static string UniqueMissingKey() => $"LoadingProgress.Missing{Guid.NewGuid():N}";
+
+    // The log combines identical messages in a row into one that counts its repeats.
+    private static int TimesWarnedAbout(string key) =>
+        Log
+            .Messages.Where(message =>
+                message.type == LogMessageType.Warning
+                && message.text == $"[Loading Progress] {MissingKeyWarning} {key}"
+            )
+            .Sum(message => message.repeats);
 
     // The language's name is unique to each test, so these are the test's own messages.
     private List<string> LoggedMessages() =>
