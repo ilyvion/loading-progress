@@ -23,6 +23,7 @@
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler+QueuedLongEvent" />
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler.toExecuteWhenFinished" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.ReloadContentInt" />
+        <Publicize Include="Assembly-CSharp:Verse.ModContentPack.rootDirInt" />
         <Publicize Include="Assembly-CSharp:Verse.Prefs.data" />
         <Publicize Include="Assembly-CSharp:Verse.Translator.PseudoTranslated" />
     </ItemGroup>

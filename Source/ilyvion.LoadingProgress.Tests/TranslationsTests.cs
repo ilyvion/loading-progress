@@ -8,7 +8,9 @@ internal sealed class TranslationsTests
     private const string Key = "LoadingProgress.FinishingUp";
     private const string TranslatedText = "Translated by the test";
     private const string MissingKeyWarning = "No translation found for";
+    private const string LoadFailureWarning = "Failed to load translations from";
 
+    private DirectoryInfo? _rootDir;
     private bool _logVerbose;
     private string _langFolderName = "";
     private string _language = "";
@@ -20,6 +22,7 @@ internal sealed class TranslationsTests
     [SetUp]
     public void SetUp()
     {
+        _rootDir = LoadingProgressMod.instance.Content.rootDirInt;
         _logVerbose = Prefs.data.logVerbose;
         _langFolderName = Prefs.data.langFolderName;
 
@@ -40,6 +43,7 @@ internal sealed class TranslationsTests
     [TearDown]
     public void TearDown()
     {
+        LoadingProgressMod.instance.Content.rootDirInt = _rootDir;
         Prefs.data.logVerbose = _logVerbose;
         Prefs.data.langFolderName = _langFolderName;
         _ = LoadingProgressMod.instance.Content.foldersToLoadDescendingOrder.Remove(_loadFolder);
@@ -121,6 +125,107 @@ internal sealed class TranslationsTests
 
         Expect.AreEqual(2, TimesWarnedAbout(key));
     }
+
+    // An exception here escapes into the loading screen's draw code on every GUI event.
+    [Test]
+    [WarningsAllowed(MissingKeyWarning)]
+    public void AMissingEnglishFolderFallsBackToTheKey()
+    {
+        _ = UseEmptyModFolder();
+
+        ExpectFallbackToTheKey();
+    }
+
+    [Test]
+    [WarningsAllowed(MissingKeyWarning, LoadFailureWarning)]
+    public void EnglishFilesThatAllFailToParseFallBackToTheKey()
+    {
+        var keyedFolder = CreateEnglishKeyedFolder(UseEmptyModFolder());
+        File.WriteAllText(Path.Combine(keyedFolder, "Keyed.xml"), $"<LanguageData><{Key}>");
+
+        ExpectFallbackToTheKey();
+        Expect.AreEqual(1, TimesWarnedAboutFailingToLoad(keyedFolder));
+    }
+
+#if v1_7
+    // File.SetUnixFileMode doesn't exist in the .NET Framework that earlier versions build against.
+    [Test]
+    [WarningsAllowed(MissingKeyWarning, LoadFailureWarning)]
+    public void AnUnreadableEnglishFolderFallsBackToTheKey()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            Test.Skip("Needs Unix file permissions");
+            return;
+        }
+
+        var keyedFolder = CreateEnglishKeyedFolder(UseEmptyModFolder());
+        var mode = File.GetUnixFileMode(keyedFolder);
+        File.SetUnixFileMode(keyedFolder, UnixFileMode.None);
+        try
+        {
+            ExpectFallbackToTheKey();
+            Expect.AreEqual(1, TimesWarnedAboutFailingToLoad(keyedFolder));
+        }
+        finally
+        {
+            File.SetUnixFileMode(keyedFolder, mode);
+        }
+    }
+#endif
+
+    [Test]
+    public void TheActiveLanguageIsUsedWhenTheEnglishFolderIsMissing()
+    {
+        _ = UseEmptyModFolder();
+
+        Expect.AreEqual(TranslatedText, Translations.GetTranslation(Key));
+    }
+
+    // The English translations are read from the mod's root folder; the active language's come from
+    // its load folders, which stay as they are.
+    private string UseEmptyModFolder()
+    {
+        var modFolder = Path.Combine(_loadFolder, "EmptyMod");
+        LoadingProgressMod.instance.Content.rootDirInt = Directory.CreateDirectory(modFolder);
+        return modFolder;
+    }
+
+    private static string CreateEnglishKeyedFolder(string modFolder) =>
+        Directory
+            .CreateDirectory(
+                Path.Combine(
+                    modFolder,
+                    "Common",
+                    "Languages",
+                    LanguageDatabase.DefaultLangFolderName,
+                    "Keyed"
+                )
+            )
+            .FullName;
+
+    private static void ExpectFallbackToTheKey()
+    {
+        var key = UniqueMissingKey();
+
+        for (var i = 0; i < 3; i++)
+        {
+            Expect.AreEqual(Translator.PseudoTranslated(key), Translations.GetTranslation(key));
+        }
+
+        Expect.AreEqual(1, TimesWarnedAbout(key));
+    }
+
+    private static int TimesWarnedAboutFailingToLoad(string path) =>
+        Log
+            .Messages.Where(message =>
+                message.type == LogMessageType.Warning
+                && message.text.StartsWith(
+                    $"[Loading Progress] {LoadFailureWarning} {path}",
+                    StringComparison.Ordinal
+                )
+            )
+            .Sum(message => message.repeats);
 
     private static string UniqueMissingKey() => $"LoadingProgress.Missing{Guid.NewGuid():N}";
 

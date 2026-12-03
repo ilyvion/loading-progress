@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - On RimWorld 1.7 with Harmony 3, some other mods could end up applying Loading Progress's patches a second time instead of their own. This slowed startup down, filled the log with 'Could not find a call to ...' warnings and 'An item with the same key has already been added' errors, turned on startup impact tracking's patches even with tracking off, and left those mods without their own patches.
+- When Loading Progress's own text files are missing or can't be read, such as after an incomplete download, the loading window now shows the names of the missing texts instead of causing an error every time it's drawn.
 
 ## [0.21.1] - 2026-11-05
 

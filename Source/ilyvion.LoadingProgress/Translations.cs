@@ -107,7 +107,11 @@ internal static class Translations
             }
         }
 
-        if (EnglishTranslationValues!.TryGetValue(translationKey, out var englishTranslation))
+        // Null when no English translations could be loaded, e.g. in a broken install.
+        if (
+            EnglishTranslationValues is not null
+            && EnglishTranslationValues.TryGetValue(translationKey, out var englishTranslation)
+        )
         {
             return string.Format(CultureInfo.CurrentCulture, englishTranslation, args);
         }
@@ -130,7 +134,21 @@ internal static class Translations
         {
             return;
         }
-        foreach (var file in languageDirectory.GetFiles("*.xml", SearchOption.AllDirectories))
+
+        List<VirtualFile> files;
+        try
+        {
+            files = [.. languageDirectory.GetFiles("*.xml", SearchOption.AllDirectories)];
+        }
+        catch (Exception e)
+        {
+            LoadingProgressMod.Warning(
+                $"Failed to load translations from {languageDirectory.FullPath}: {e}"
+            );
+            return;
+        }
+
+        foreach (var file in files)
         {
             try
             {
