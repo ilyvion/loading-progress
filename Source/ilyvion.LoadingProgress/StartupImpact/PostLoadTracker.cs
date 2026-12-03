@@ -47,7 +47,7 @@ internal static class PostLoadTracker
 
     // Two usable frames closer together than this mean the menu is drawing freely; a wait
     // between frames longer than this, while the game was in the background, was a pause.
-    private const float QuickFrameMs = 250f;
+    internal const float QuickFrameMs = 250f;
 
     // A menu that never draws two frames that close together, below four frames a second,
     // counts as reached at this many usable frames in a row.
@@ -64,13 +64,13 @@ internal static class PostLoadTracker
 
     private static bool _watchingFrames;
     private static bool _watchingFocus;
-    private static float _frameEndMs = -1f;
-    private static bool _unfocusedSinceFrameEnd;
+    private static readonly PauseTracker Pauses = new();
+    private static readonly FocusWatcher Focus = new(Pauses.FocusChanged);
 
     /// <summary>
     /// The time the game has sat paused in the background since loading finished, so far.
     /// </summary>
-    internal static float PausedMs { get; private set; }
+    internal static float PausedMs => Pauses.TotalMs;
 
     private static float RealtimeMs => Time.realtimeSinceStartup * 1000f;
 
@@ -141,13 +141,7 @@ internal static class PostLoadTracker
             return;
         }
 
-        var paused = PauseIn(
-            _frameEndMs,
-            RealtimeMs,
-            _unfocusedSinceFrameEnd,
-            Application.runInBackground
-        );
-        PausedMs += paused;
+        var paused = Pauses.FrameStarted(RealtimeMs, Application.runInBackground);
         if (paused > 0f && _current is { } open)
         {
             StopCurrentQuietly(paused, "Could not stop timing an event after loading");
@@ -387,7 +381,7 @@ internal static class PostLoadTracker
         _done = true;
         if (_watchingFocus)
         {
-            UnwatchFocus();
+            Focus.Stop();
         }
 
         // One reading of the clock serves the time to the menu and the window's loading time,
@@ -443,28 +437,6 @@ internal static class PostLoadTracker
         lastUsableFrameMs >= 0f
         && (nowMs - lastUsableFrameMs < QuickFrameMs || usableFrames >= SlowMenuUsableFrames);
 
-    /// <summary>
-    /// How much of the wait from the end of the last frame to <paramref name="frameStartMs"/>,
-    /// where this frame's long-event work begins, the game sat paused: all of it when the wait
-    /// was longer than a frame, the game was in the background at some point since that frame
-    /// ended, and it does not run there; else none.
-    /// </summary>
-    internal static float PauseIn(
-        float frameEndMs,
-        float frameStartMs,
-        bool unfocusedSinceFrameEnd,
-        bool runInBackground
-    )
-    {
-        if (frameEndMs < 0f || !unfocusedSinceFrameEnd || runInBackground)
-        {
-            return 0f;
-        }
-
-        var waitMs = frameStartMs - frameEndMs;
-        return waitMs > QuickFrameMs ? waitMs : 0f;
-    }
-
     private static void WatchFrames()
     {
         if (_watchingFrames || Find.Root == null)
@@ -473,7 +445,7 @@ internal static class PostLoadTracker
         }
 
         _watchingFrames = true;
-        _watchingFocus = TryWatchFocus(WatchFocus);
+        _watchingFocus = TryWatchFocus(Focus.Start);
         _ = Find.Root.StartCoroutine(FrameEnds());
     }
 
@@ -498,38 +470,6 @@ internal static class PostLoadTracker
         }
     }
 
-    // The engine's focus hooks are only referenced from these two, so a missing one fails when
-    // they are called rather than when their callers are compiled.
-#if v1_7
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void WatchFocus() =>
-        Waylith.EngineApplication.Instance.PrePollEvents += OnEngineLoopPass;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void UnwatchFocus() =>
-        Waylith.EngineApplication.Instance.PrePollEvents -= OnEngineLoopPass;
-
-    // The engine has no focus event. This runs on every pass of its loop, including the passes
-    // it idles through without a frame while in the background, and sees the focus the pass
-    // before it found.
-    private static void OnEngineLoopPass(Waylith.EngineApplication _) =>
-        OnFocusChanged(Waylith.EngineWindow.IsFocused);
-#else
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void WatchFocus() => Application.focusChanged += OnFocusChanged;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void UnwatchFocus() => Application.focusChanged -= OnFocusChanged;
-#endif
-
-    private static void OnFocusChanged(bool focused)
-    {
-        if (!focused)
-        {
-            _unfocusedSinceFrameEnd = true;
-        }
-    }
-
     // When each frame ends, after everything it drew: a pause falls between one frame's end
     // and the next frame's start.
     private static IEnumerator FrameEnds()
@@ -538,8 +478,7 @@ internal static class PostLoadTracker
         while (!_done)
         {
             yield return endOfFrame;
-            _frameEndMs = RealtimeMs;
-            _unfocusedSinceFrameEnd = !Application.isFocused;
+            Pauses.FrameEnded(RealtimeMs, Application.isFocused);
         }
     }
 

@@ -127,30 +127,6 @@ internal sealed class PostLoadTrackerTests
         Expect.IsTrue(PostLoadTracker.IsMenuSettled(1000f, 1400f, 5));
     }
 
-    // A player who switched to another window while the game loaded: the game stopped between
-    // two frames until they came back, and that wait is theirs, not the startup's.
-    [Test]
-    public static void AWaitInTheBackgroundIsAPause() =>
-        Expect.AreApproximatelyEqual(
-            600000f,
-            PostLoadTracker.PauseIn(1000f, 601000f, unfocusedSinceFrameEnd: true, false)
-        );
-
-    [Test]
-    public static void AWaitWithTheGameInFrontIsNoPause() =>
-        Expect.AreApproximatelyEqual(
-            0f,
-            PostLoadTracker.PauseIn(1000f, 601000f, unfocusedSinceFrameEnd: false, false)
-        );
-
-    // With 'Run in background' on the game never stops, so a long wait is something else.
-    [Test]
-    public static void AGameThatRunsInTheBackgroundIsNeverPaused() =>
-        Expect.AreApproximatelyEqual(
-            0f,
-            PostLoadTracker.PauseIn(1000f, 601000f, unfocusedSinceFrameEnd: true, true)
-        );
-
     [Test]
     public static void WatchingFocusThatSubscribesSaysSo() =>
         Expect.IsTrue(PostLoadTracker.TryWatchFocus(() => { }));
@@ -164,20 +140,6 @@ internal sealed class PostLoadTrackerTests
             PostLoadTracker.TryWatchFocus(() =>
                 throw new MissingMethodException("simulated by a test")
             )
-        );
-
-    [Test]
-    public static void AnOrdinaryFrameIsNoPause() =>
-        Expect.AreApproximatelyEqual(
-            0f,
-            PostLoadTracker.PauseIn(1000f, 1016f, unfocusedSinceFrameEnd: true, false)
-        );
-
-    [Test]
-    public static void NothingIsPausedBeforeAFrameHasEnded() =>
-        Expect.AreApproximatelyEqual(
-            0f,
-            PostLoadTracker.PauseIn(-1f, 601000f, unfocusedSinceFrameEnd: true, false)
         );
 
     // A synchronous long event runs inside LongEventsUpdate, so the pause is measured in the
