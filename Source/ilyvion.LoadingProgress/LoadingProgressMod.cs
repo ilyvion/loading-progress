@@ -97,12 +97,9 @@ internal sealed class LoadingProgressMod : Mod
 
     public static void Error(string msg) => Log.Error("[Loading Progress] " + msg);
 
-    public static void Exception(string msg, Exception? e = null)
-    {
-        Message(msg);
-        if (e != null)
-        {
-            Log.Error(e.ToString());
-        }
-    }
+    /// <summary>
+    /// Logs a failure and the exception behind it, if any, as a single error.
+    /// </summary>
+    public static void Exception(string msg, Exception? e = null) =>
+        Error(e == null ? msg : msg + "\n" + e);
 }
