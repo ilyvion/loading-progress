@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using ilyvion.LoadingProgress.StartupImpact;
 
@@ -23,21 +24,15 @@ internal static class DeepProfilerLabelStack
 [HarmonyPatch(typeof(DeepProfiler), nameof(DeepProfiler.Start))]
 internal static class DeepProfiler_Start_Patches
 {
+    // Used as a set. Start gets called from worker threads too.
+    internal static readonly ConcurrentDictionary<string, byte> NullLabelCallersWarnedAbout = new();
+
     private static void Prefix(string label)
     {
         if (label == null)
         {
-            var method = new StackTrace().GetFrame(2)?.GetMethod();
-            var declaringType = method?.DeclaringType;
-            var mod =
-                declaringType != null ? Utilities.FindModByAssembly(declaringType.Assembly) : null;
-            var callerDescription =
-                declaringType != null && method != null
-                    ? $"{declaringType.FullName}.{method.Name}"
-                    : "[unknown caller]";
-            LoadingProgressMod.Warning(
-                $"Why is {callerDescription} from {mod?.Name ?? "{unknown}"} calling DeepProfiler.Start (and by extension our patch) with null?! Stop it."
-            );
+            // Frame 0 is this prefix, 1 is the patched DeepProfiler.Start and 2 is its caller.
+            WarnAboutNullLabel(new StackFrame(2).GetMethod());
         }
         else
         {
@@ -62,6 +57,28 @@ internal static class DeepProfiler_Start_Patches
             InGameLoadingSession.OnProfilerLabel(label);
         }
         DeepProfilerLabelStack.Labels.Push(label);
+    }
+
+    private static void WarnAboutNullLabel(MethodBase? caller)
+    {
+        var declaringType = caller?.DeclaringType;
+        var callerDescription =
+            declaringType != null && caller != null
+                ? $"{declaringType.FullName}.{caller.Name}"
+                : "[unknown caller]";
+        if (!NullLabelCallersWarnedAbout.TryAdd(callerDescription, 0))
+        {
+            return;
+        }
+
+        var mod =
+            declaringType != null ? Utilities.FindModByAssembly(declaringType.Assembly) : null;
+        LoadingProgressMod.Warning(
+            $"{callerDescription} from {mod?.Name ?? "[unknown mod]"} called DeepProfiler.Start without a label. "
+                + "This is a mistake in the code making the call: it should always pass a label naming the step it's starting. "
+                + "Without one, neither Loading Progress nor the game's own profiler output can show what the step is. "
+                + "Please report this to the mod's author. Further calls from the same method won't be logged."
+        );
     }
 }
 
