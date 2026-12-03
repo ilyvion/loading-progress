@@ -23,6 +23,7 @@
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler+QueuedLongEvent" />
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler.toExecuteWhenFinished" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.ReloadContentInt" />
+        <Publicize Include="Assembly-CSharp:Verse.Prefs.data" />
     </ItemGroup>
     <ItemGroup Condition="'$(RimWorldVersion)' != '1.7'">
         <Publicize Include="0Harmony:HarmonyLib.FaultBlockRewriter" />

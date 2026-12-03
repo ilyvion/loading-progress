@@ -67,6 +67,25 @@ internal sealed class LoadingProgressMod : Mod
         }
     }
 
+    public static void VerboseMessage(string msg)
+    {
+        if (Prefs.LogVerbose)
+        {
+            Log.Message("[Loading Progress][VERBOSE] " + msg);
+        }
+    }
+
+    /// <summary>
+    /// Logs a message whose text is only built when verbose logging is on.
+    /// </summary>
+    public static void VerboseMessage(Func<string> produceMsg)
+    {
+        if (Prefs.LogVerbose)
+        {
+            VerboseMessage(produceMsg());
+        }
+    }
+
     [Conditional("DEBUG")]
     public static void Debug(string message)
     {
