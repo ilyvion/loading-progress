@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.2] - 2026-12-03
+
 ### Changed
 
 - When playing in a language other than English, the log message saying where Loading Progress's translation was loaded from is now only written when RimWorld's 'Verbose logging' option is on.
@@ -453,7 +455,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First implementation of the mod.
 
-[Unreleased]: https://github.com/ilyvion/loading-progress/compare/v0.21.1...HEAD
+[Unreleased]: https://github.com/ilyvion/loading-progress/compare/v0.21.2...HEAD
+[0.21.2]: https://github.com/ilyvion/loading-progress/compare/v0.21.1..v0.21.2
 [0.21.1]: https://github.com/ilyvion/loading-progress/compare/v0.21.0..v0.21.1
 [0.21.0]: https://github.com/ilyvion/loading-progress/compare/v0.20.1..v0.21.0
 [0.20.1]: https://github.com/ilyvion/loading-progress/compare/v0.20.0..v0.20.1
