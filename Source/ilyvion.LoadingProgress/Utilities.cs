@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.Text;
 
@@ -315,11 +316,13 @@ internal static class Utilities
         return output.ToString();
     }
 
-    private static readonly Dictionary<Assembly, ModContentPack?> _modAssemblyCache = [];
+    // FindModByAssembly gets called from worker threads too.
+    internal static readonly ConcurrentDictionary<Assembly, ModContentPack?> ModAssemblyCache =
+        new();
 
     public static ModContentPack? FindModByAssembly(Assembly assembly)
     {
-        if (_modAssemblyCache.TryGetValue(assembly, out var modContentPack))
+        if (ModAssemblyCache.TryGetValue(assembly, out var modContentPack))
         {
             return modContentPack;
         }
@@ -330,7 +333,7 @@ internal static class Utilities
             select modpack
         ).FirstOrDefault();
 
-        _modAssemblyCache[assembly] = modContentPack;
+        ModAssemblyCache[assembly] = modContentPack;
         return modContentPack;
     }
 
