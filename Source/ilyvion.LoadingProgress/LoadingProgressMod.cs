@@ -89,8 +89,21 @@ internal sealed class LoadingProgressMod : Mod
     [Conditional("DEBUG")]
     public static void Debug(string message)
     {
-        Log.ResetMessageCount();
+        ResumeLoggingIfStopped();
         DevMessage(message);
+    }
+
+    /// <summary>
+    /// Turns logging back on if the game stopped it for reaching its message limit, so that debug
+    /// messages are never lost.
+    /// </summary>
+    [Conditional("DEBUG")]
+    internal static void ResumeLoggingIfStopped()
+    {
+        if (Log.reachedMaxMessagesLimit)
+        {
+            Log.ResetMessageCount();
+        }
     }
 
     public static void Warning(string msg) => Log.Warning("[Loading Progress] " + msg);

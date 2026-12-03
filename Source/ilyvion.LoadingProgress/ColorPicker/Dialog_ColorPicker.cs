@@ -460,11 +460,7 @@ internal sealed class Dialog_ColorPicker : Window
     [Conditional("DEBUG")]
     public static void Debug(string msg)
     {
-        if (Traverse.Create(typeof(Log)).Field("reachedMaxMessagesLimit").GetValue<bool>())
-        {
-            Log.ResetMessageCount();
-        }
-
+        LoadingProgressMod.ResumeLoggingIfStopped();
         LoadingProgressMod.Message($"ColorPicker :: {msg}");
     }
 

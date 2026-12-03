@@ -4,6 +4,7 @@
         <AssemblyName>ilyvion.LoadingProgress</AssemblyName>
     </PropertyGroup>
     <ItemGroup>
+        <Publicize Include="Assembly-CSharp:Verse.Log.reachedMaxMessagesLimit" />
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler.StatusRectSize" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.ReloadContentInt" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.LoadPatches" />
