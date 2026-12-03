@@ -153,7 +153,9 @@ internal static partial class LongEventHandler_ExecuteToExecuteWhenFinished_Patc
 
         if (LongEventHandler.executingToExecuteWhenFinished)
         {
-            Log.Warning("Already executing.");
+            LoadingProgressMod.Warning(
+                "ExecuteToExecuteWhenFinished replacement re-entered while already executing; skipping."
+            );
             yield break;
         }
 
@@ -491,7 +493,7 @@ internal static partial class LongEventHandler_ExecuteToExecuteWhenFinished_Patc
         }
         catch (Exception ex)
         {
-            Log.Error("Could not execute post-long-event action. Exception: " + ex);
+            LoadingProgressMod.Exception("Could not execute post-long-event action.", ex);
         }
         finally
         {

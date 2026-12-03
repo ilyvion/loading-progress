@@ -16,7 +16,7 @@ internal sealed class DeferredActionRunTests
     // had run was never recorded, and every category started there afterwards ran inside it
     // for the rest of the startup.
     [Test]
-    [ErrorsAllowed("Could not execute post-long-event action")]
+    [ErrorsAllowed(@"^\[Loading Progress\] Could not execute post-long-event action")]
     public static IEnumerator AnActionThatThrowsHasItsCategoryClosed()
     {
         if (!LoadingProgressMod.Settings.TrackStartupLoadingImpact)
@@ -361,6 +361,44 @@ internal sealed class DeferredActionRunTests
 
         Expect.IsTrue(ran);
     }
+
+    // Both warnings used to be the engine's own 'Already executing.', so the log said neither that
+    // they came from this mod nor which of its passes was asked to run again.
+    [Test]
+    [WarningsAllowed(@"^\[Loading Progress\] .* re-entered while already executing")]
+    public static void APassAskedToRunDuringAnotherSaysWhichOneItIs()
+    {
+        var wasExecuting = LongEventHandler.executingToExecuteWhenFinished;
+        LongEventHandler.executingToExecuteWhenFinished = true;
+        try
+        {
+            foreach (
+                var _ in LongEventHandler_ExecuteToExecuteWhenFinished_Patches.ExecuteToExecuteWhenFinished()
+            )
+            {
+                Test.Fail("The pass ran during another.");
+            }
+            PostLoadTracker.RunDeferredActions();
+        }
+        finally
+        {
+            LongEventHandler.executingToExecuteWhenFinished = wasExecuting;
+        }
+
+        ExpectWarning(
+            "[Loading Progress] ExecuteToExecuteWhenFinished replacement re-entered while already executing; skipping."
+        );
+        ExpectWarning(
+            "[Loading Progress] PostLoadTracker.RunDeferredActions re-entered while already executing; skipping."
+        );
+    }
+
+    private static void ExpectWarning(string text) =>
+        Expect.IsTrue(
+            Log.Messages.Any(message =>
+                message.type == LogMessageType.Warning && message.text == text
+            )
+        );
 
     private static ModContentPack? OwnMod() =>
         Utilities.FindModByAssembly(typeof(DeferredActionRunTests).Assembly);

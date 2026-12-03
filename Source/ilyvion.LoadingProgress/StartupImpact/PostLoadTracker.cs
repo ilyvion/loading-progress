@@ -263,7 +263,9 @@ internal static class PostLoadTracker
     {
         if (LongEventHandler.executingToExecuteWhenFinished)
         {
-            Log.Warning("Already executing.");
+            LoadingProgressMod.Warning(
+                "PostLoadTracker.RunDeferredActions re-entered while already executing; skipping."
+            );
             return;
         }
 

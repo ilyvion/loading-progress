@@ -465,7 +465,7 @@ internal sealed class Dialog_ColorPicker : Window
             Log.ResetMessageCount();
         }
 
-        Log.Message($"ColorPicker :: {msg}");
+        LoadingProgressMod.Message($"ColorPicker :: {msg}");
     }
 
     public override void DoWindowContents(Rect inRect)

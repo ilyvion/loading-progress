@@ -21,6 +21,7 @@
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler.UpdateCurrentAsynchronousEvent" />
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler.UpdateCurrentSynchronousEvent" />
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler+QueuedLongEvent" />
+        <Publicize Include="Assembly-CSharp:Verse.LongEventHandler.executingToExecuteWhenFinished" />
         <Publicize Include="Assembly-CSharp:Verse.LongEventHandler.toExecuteWhenFinished" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.ReloadContentInt" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.rootDirInt" />

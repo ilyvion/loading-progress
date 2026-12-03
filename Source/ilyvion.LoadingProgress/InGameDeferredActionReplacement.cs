@@ -106,7 +106,7 @@ internal static class InGameDeferredActionReplacement
                 }
                 catch (Exception ex)
                 {
-                    Log.Error("Could not execute post-long-event action. Exception: " + ex);
+                    LoadingProgressMod.Exception("Could not execute post-long-event action.", ex);
                 }
                 finally
                 {
@@ -150,7 +150,7 @@ internal static class InGameDeferredActionReplacement
             }
             catch (Exception ex)
             {
-                Log.Error("Could not regenerate map draw layer: " + ex);
+                LoadingProgressMod.Exception("Could not regenerate map draw layer.", ex);
             }
         }
 
@@ -173,7 +173,10 @@ internal static class InGameDeferredActionReplacement
                 }
                 catch (Exception ex)
                 {
-                    Log.Error($"Could not regenerate map section ({x}, {z}): {ex}");
+                    LoadingProgressMod.Exception(
+                        $"Could not regenerate map section ({x}, {z}).",
+                        ex
+                    );
                 }
                 InGameLoadingSession.OnMapDrawerSectionRegenerated();
                 yield return null;

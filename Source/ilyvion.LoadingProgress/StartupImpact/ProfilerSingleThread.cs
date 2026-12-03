@@ -142,7 +142,7 @@ internal abstract class SingleThreadedProfiler(string measurementTarget)
             {
                 if (category != null)
                 {
-                    Log.Error(
+                    LoadingProgressMod.Error(
                         "Stopping "
                             + ProfilerName
                             + " for ["
@@ -159,7 +159,7 @@ internal abstract class SingleThreadedProfiler(string measurementTarget)
 
             if (category != null && category != _categories[0])
             {
-                Log.Error(
+                LoadingProgressMod.Error(
                     $"Stopping {ProfilerName} for [expected: {category}] but currently timing [actual: {_categories[0]}]"
                 );
             }

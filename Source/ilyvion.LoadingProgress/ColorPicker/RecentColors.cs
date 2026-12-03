@@ -45,7 +45,7 @@ internal static class RecentColors
         }
         catch (Exception ex)
         {
-            Log.Error("ColorPicker :: Error loading recent Colors from file:" + ex);
+            LoadingProgressMod.Exception("Could not load the color picker's recent colors.", ex);
         }
         finally
         {
@@ -63,7 +63,7 @@ internal static class RecentColors
         }
         catch (Exception ex)
         {
-            Log.Error("ColorPicker :: Error saving recent Colors to file:" + ex);
+            LoadingProgressMod.Exception("Could not save the color picker's recent colors.", ex);
         }
         finally
         {
