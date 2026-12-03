@@ -1125,7 +1125,7 @@ internal static class InGameLoadingSession
     private static readonly Lock _unmatchedEventKeysLock = new();
     private static readonly HashSet<string> _unmatchedEventKeys = [];
 
-    private static void LogUnrecognizedKeyIfNeeded(string eventTextKey)
+    internal static void LogUnrecognizedKeyIfNeeded(string eventTextKey)
     {
         if (
             eventTextKey
@@ -1141,7 +1141,7 @@ internal static class InGameLoadingSession
             return;
         }
 
-        if (!Prefs.DevMode)
+        if (!Prefs.LogVerbose)
         {
             return;
         }
@@ -1154,7 +1154,7 @@ internal static class InGameLoadingSession
             }
         }
 
-        LoadingProgressMod.DevMessage(
+        LoadingProgressMod.VerboseMessage(
             $"In-game long event with key '{eventTextKey}' is not recognized by the in-game "
                 + "loading session's key→kind mapping."
         );

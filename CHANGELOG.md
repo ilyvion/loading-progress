@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - When playing in a language other than English, the log message saying where Loading Progress's translation was loaded from is now only written when RimWorld's 'Verbose logging' option is on.
+- In dev mode, the log message about an in-game long event that Loading Progress doesn't recognize is now only written when RimWorld's 'Verbose logging' option is on.
 
 ### Fixed
 
