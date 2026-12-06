@@ -108,6 +108,9 @@ internal sealed class StaticConstructorOnStartupUtilityReplacement
                     StartupImpactProfilerUtil.StopBaseGameProfiler(ReportMissingAttributesCategory);
                 }
             }
+#if v1_7
+            Material.ResolveAllDeferred();
+#endif
         }
         finally
         {
@@ -152,8 +155,14 @@ internal sealed class StaticConstructorOnStartupUtilityReplacement
     private static void CollectGarbage()
     {
         RimWorld.IO.AbstractFilesystem.ClearAllCache();
+#if v1_7
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+        _ = Resources.UnloadUnusedAssets();
+        Waylith.Assets.ContentPack.DropResidentPages();
+#else
         GC.Collect(int.MaxValue, GCCollectionMode.Forced);
         _ = Resources.UnloadUnusedAssets();
+#endif
     }
 
     /// <summary>

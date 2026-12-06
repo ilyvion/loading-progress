@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - While loading, Loading Progress no longer makes other mods redo their changes to the game's code a second time, which made some of them, such as RWLayout, write their warnings to the log twice.
+- On RimWorld 1.7, the end of loading now finishes preparing the game's materials and frees the memory used while loading the game's assets, as it does without Loading Progress. Before, the materials were prepared the first time they were used in-game, which could cause small stutters, and the game kept more memory in use after loading.
 
 ## [0.21.2] - 2026-12-03
 
