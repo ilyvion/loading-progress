@@ -27,6 +27,7 @@
         <Publicize Include="Assembly-CSharp:Verse.Log.reachedMaxMessagesLimit" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.ReloadContentInt" />
         <Publicize Include="Assembly-CSharp:Verse.ModContentPack.rootDirInt" />
+        <Publicize Include="Assembly-CSharp:Verse.ModContentPack.packageIdPlayerFacingInt" />
         <Publicize Include="Assembly-CSharp:Verse.Prefs.data" />
         <Publicize Include="Assembly-CSharp:Verse.Translator.PseudoTranslated" />
     </ItemGroup>

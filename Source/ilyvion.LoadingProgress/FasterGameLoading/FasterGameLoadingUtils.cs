@@ -2,12 +2,15 @@ namespace ilyvion.LoadingProgress.FasterGameLoading;
 
 internal static class FasterGameLoadingUtils
 {
+    private const string PackageId = "taranchuk.fastergameloading";
+    internal const string SettingsTypeName = "FasterGameLoading.FasterGameLoadingSettings";
+
     private static bool? _hasFasterGameLoading;
     public static bool HasFasterGameLoading
     {
         get
         {
-            _hasFasterGameLoading ??= ModsConfig.ActiveModsInLoadOrder.Any(IsFasterGameLoading);
+            _hasFasterGameLoading ??= LoadedModManager.RunningMods.Any(IsUsableFasterGameLoading);
             return _hasFasterGameLoading.Value;
         }
     }
@@ -18,9 +21,18 @@ internal static class FasterGameLoadingUtils
     /// same id is installed.
     /// </summary>
     internal static bool IsFasterGameLoading(ModMetaData mod) =>
-        mod.PackageIdNonUnique.Equals(
-            "taranchuk.fastergameloading",
-            StringComparison.OrdinalIgnoreCase
+        mod.PackageIdNonUnique.Equals(PackageId, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Whether <paramref name="mod"/> is Faster Game Loading and the game accepted its assembly.
+    /// The game rejects an assembly whose types fail to load (e.g. one built for another
+    /// RimWorld version), and reflecting into such an assembly throws a
+    /// <see cref="TypeLoadException"/>.
+    /// </summary>
+    internal static bool IsUsableFasterGameLoading(ModContentPack mod) =>
+        mod.PackageIdPlayerFacing.Equals(PackageId, StringComparison.OrdinalIgnoreCase)
+        && mod.assemblies.loadedAssemblies.Any(assembly =>
+            assembly.GetType(SettingsTypeName, throwOnError: false) is not null
         );
 
     public static HashSet<ModContentPack>? LoadedMods
