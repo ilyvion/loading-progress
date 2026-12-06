@@ -262,10 +262,10 @@ internal static partial class DirectXmlCrossRefLoader_ResolveAllWantedCrossRefer
             //check all candidates for the target instructions, return those that match.
             foreach (var method in candidates)
             {
-                List<CodeInstruction> instructions;
+                bool matched;
                 try
                 {
-                    instructions = PatchProcessor.GetCurrentInstructions(method);
+                    matched = Utilities.InstructionsMatch(method, toMatch);
                 }
                 catch (Exception ex)
                 {
@@ -274,7 +274,6 @@ internal static partial class DirectXmlCrossRefLoader_ResolveAllWantedCrossRefer
                     );
                     continue;
                 }
-                var matched = instructions.Matches(toMatch);
                 if (matched)
                 {
                     yield return method;

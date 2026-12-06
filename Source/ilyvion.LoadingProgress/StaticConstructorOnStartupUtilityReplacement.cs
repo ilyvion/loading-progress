@@ -299,9 +299,7 @@ internal static partial class LongEventHandler_ExecuteToExecuteWhenFinished_Patc
             //check all candidates for the target instructions, return those that match.
             foreach (var method in candidates)
             {
-                var instructions = PatchProcessor.GetCurrentInstructions(method);
-                var matched = instructions.Matches(toMatch);
-                if (matched)
+                if (Utilities.InstructionsMatch(method, toMatch))
                 {
                     yield return method;
                 }

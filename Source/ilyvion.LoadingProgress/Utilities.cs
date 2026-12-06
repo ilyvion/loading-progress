@@ -363,15 +363,26 @@ internal static class Utilities
         //check all candidates for the target instructions, return those that match.
         foreach (var method in candidates)
         {
-            var instructions = PatchProcessor.GetCurrentInstructions(method);
-            var matched = instructions.Matches(toMatch);
-            if (matched)
+            if (InstructionsMatch(method, toMatch))
             {
                 yield return method;
             }
         }
         yield break;
     }
+
+    /// <summary>
+    /// Whether <paramref name="method"/>'s instructions match <paramref name="toMatch"/>, both
+    /// before and after other mods' transpilers.
+    /// </summary>
+    /// <remarks>
+    /// Reading the transpiled instructions runs every transpiler on the method again, which can
+    /// make them log their warnings a second time, so only methods whose original instructions
+    /// match are read that way.
+    /// </remarks>
+    public static bool InstructionsMatch(MethodBase method, CodeMatch[] toMatch) =>
+        PatchProcessor.GetOriginalInstructions(method).Matches(toMatch)
+        && PatchProcessor.GetCurrentInstructions(method).Matches(toMatch);
 
     public static void ColorPicker(
         this Listing_Standard listingStandard,

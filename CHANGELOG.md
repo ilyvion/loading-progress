@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- While loading, Loading Progress no longer makes other mods redo their changes to the game's code a second time, which made some of them, such as RWLayout, write their warnings to the log twice.
+
 ## [0.21.2] - 2026-12-03
 
 ### Changed
