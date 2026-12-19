@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- With development mode on, a mod running without a mod it depends on no longer breaks right-clicking for the whole session. The game's development mode check for missing 'StaticConstructorOnStartup' attributes fails on such a mod, and the failure skipped the rest of the end of loading, including setting up the right-click menu, so every right-click with a pawn selected caused an error. The failure is now logged and loading carries on. Contributed by [beverage](https://github.com/beverage).
+
 ## [0.21.3] - 2026-12-06
 
 ### Fixed
