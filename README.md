@@ -2,6 +2,8 @@
 
 **Loading Progress** is a RimWorld mod that adds a detailed loading progress window to the game. It visually tracks each stage of RimWorld's startup process, showing which step is currently running, along with your managed heap size and the game process's total memory usage next to the title. This makes waiting for RimWorld to start slightly more interesting. The mod is especially useful for those with large mod lists. No configuration required—just install and enjoy better insight into your game's loading process!
 
+The window also shows how long loading has taken so far against an estimate based on your previous launches (optionally as a countdown), and once the main menu is up, how long this launch took is shown in its bottom-right corner. The window's placement (including a custom, drag-to-place position) and its progress bar colors can be changed in the mod's settings.
+
 ## In-game loading progress
 
 The progress window isn't just for startup anymore. It also appears during in-game world generation, new-game map generation, loading a save, settling or setting up camp from a caravan, and the planet's map mesh regeneration, showing the current activity, elapsed time and, where possible, a progress bar for the current phase. For situations that freeze the game with no opportunity to show live progress (caravan arrivals, ambushes, transport pods, gravship landings, and similar), the window instead briefly appears without live progress.
@@ -15,6 +17,8 @@ Loosely based on the mod Startup Impact, the mod can track and show what mods ar
 ### Specific compatibility
 
 - [RimThemes](https://steamcommunity.com/sharedfiles/filedetails/?id=1668983184) — The loading window is shown on top of RimThemes' themed loading screen, in the style of the active theme.
+- [Faster Game Loading](https://steamcommunity.com/sharedfiles/filedetails/?id=3594390875) (1.6) / [Faster Game Loading - Continued](https://steamcommunity.com/sharedfiles/filedetails/?id=3652938473) (1.7) — A second progress window tracks the mod content Faster Game Loading loads early in startup (can be turned off in the settings).
+- [Humanoid Alien Races](https://steamcommunity.com/sharedfiles/filedetails/?id=839005762) — Its graphics loading is kept from running too early while Loading Progress keeps the game responsive during startup.
 
 ### Known incompatibilities
 
@@ -22,7 +26,7 @@ Loosely based on the mod Startup Impact, the mod can track and show what mods ar
 
 ## Troubleshooting
 
-If you encounter any issues, try disabling the **Enable patching of initialization code** setting of Loading Progress to remove the most likely source of incompatibility. If that still doesn't work (and frankly, even if it does), please [leave a bug report](https://github.com/ilyvion/loading-progress/issues) so it can be addressed.
+If you encounter any issues, try disabling the **Patch late-loading initialization code to show loading progress** setting of Loading Progress to remove the most likely source of incompatibility, and then the **Patch content loading code to show loading progress** setting. If that still doesn't work (and frankly, even if it does), please [leave a bug report](https://github.com/ilyvion/loading-progress/issues) so it can be addressed.
 
 ## Translations
 
