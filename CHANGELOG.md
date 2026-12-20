@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.4] - 2026-12-20
+
 ### Fixed
 
 - With development mode on, a mod running without a mod it depends on no longer breaks right-clicking for the whole session. The game's development mode check for missing 'StaticConstructorOnStartup' attributes fails on such a mod, and the failure skipped the rest of the end of loading, including setting up the right-click menu, so every right-click with a pawn selected caused an error. The failure is now logged and loading carries on. Contributed by [beverage](https://github.com/beverage).
@@ -467,7 +469,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - First implementation of the mod.
 
-[Unreleased]: https://github.com/ilyvion/loading-progress/compare/v0.21.3...HEAD
+[Unreleased]: https://github.com/ilyvion/loading-progress/compare/v0.21.4...HEAD
+[0.21.4]: https://github.com/ilyvion/loading-progress/compare/v0.21.3..v0.21.4
 [0.21.3]: https://github.com/ilyvion/loading-progress/compare/v0.21.2..v0.21.3
 [0.21.2]: https://github.com/ilyvion/loading-progress/compare/v0.21.1..v0.21.2
 [0.21.1]: https://github.com/ilyvion/loading-progress/compare/v0.21.0..v0.21.1
