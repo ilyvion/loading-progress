@@ -101,7 +101,9 @@ internal sealed class StaticConstructorOnStartupUtilityReplacement
                 StartupImpactProfilerUtil.StartBaseGameProfiler(ReportMissingAttributesCategory);
                 try
                 {
-                    StaticConstructorOnStartupUtility.ReportProbablyMissingAttributes();
+                    RunMissingAttributesCheck(
+                        StaticConstructorOnStartupUtility.ReportProbablyMissingAttributes
+                    );
                 }
                 finally
                 {
@@ -151,6 +153,27 @@ internal sealed class StaticConstructorOnStartupUtilityReplacement
             yield return step;
         }
     }
+
+    /// <summary>
+    /// Runs the game's development mode check for missing
+    /// <see cref="StaticConstructorOnStartup"/> attributes, logging a failure instead of throwing.
+    /// One field whose type can't be loaded makes the check throw, and a throw here would skip
+    /// <see cref="FloatMenuMakerMap.Init"/>, leaving right-click broken for the session.
+    /// </summary>
+    internal static void RunMissingAttributesCheck(Action check)
+    {
+        try
+        {
+            check();
+        }
+        catch (Exception e)
+        {
+            LoadingProgressMod.Exception(MissingAttributesCheckFailed, e);
+        }
+    }
+
+    internal const string MissingAttributesCheckFailed =
+        "Development mode's check for types that probably need a StaticConstructorOnStartup attribute failed. Loading carries on without it. This usually means a mod refers to another mod that isn't loaded; the exception below names what couldn't be loaded. Loading Progress only runs this check on the game's behalf, so this is most likely not a problem with Loading Progress itself.";
 
     private static void CollectGarbage()
     {
